@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Datasets
+data/
+*.csv
+*.parquet
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+Loading 'cike-dev/cyberbullying_dataset' from Hugging Face (the first run downloads about 3 MB)...
+
+=== Dataset inspection ===
+[train] rows: 30240 | columns: ['cleaned_text', 'label', '__index_level_0__']
+[train] column types: {'cleaned_text': Value('string'), 'label': Value('string'), '__index_level_0__': Value('int64')}
+[train] label counts: {'bully': 15120, 'normal': 15120}
+[train] dropped 4 row(s) with no usable words after cleaning
+[validation] rows: 3780 | columns: ['cleaned_text', 'label', '__index_level_0__']
+[validation] column types: {'cleaned_text': Value('string'), 'label': Value('string'), '__index_level_0__': Value('int64')}
+[validation] label counts: {'normal': 1890, 'bully': 1890}
+[test] rows: 3780 | columns: ['cleaned_text', 'label', '__index_level_0__']
+[test] column types: {'cleaned_text': Value('string'), 'label': Value('string'), '__index_level_0__': Value('int64')}
+[test] label counts: {'normal': 1890, 'bully': 1890}
+[test] dropped 1 row(s) with no usable words after cleaning
+
+Label mapping used: {'normal': 0, 'bully': 1} (bully is the positive class)
+Rows kept: train=30236, validation=3780, test=3779
+[validation] messages that also appear in train after cleaning: 25 (the official splits are kept as provided)
+[test] messages that also appear in train after cleaning: 29 (the official splits are kept as provided)
+
+=== Choosing TF-IDF settings on the validation split ===
+Comparing 2 feature sets x 3 values of C. This can take a few minutes...
+features=word       C=1   validation accuracy=0.7656 macro-F1=0.7656
+features=word       C=3   validation accuracy=0.7593 macro-F1=0.7593
+features=word       C=10  validation accuracy=0.7534 macro-F1=0.7534
+features=word+char  C=1   validation accuracy=0.7743 macro-F1=0.7743
+features=word+char  C=3   validation accuracy=0.7688 macro-F1=0.7688
+features=word+char  C=10  validation accuracy=0.7606 macro-F1=0.7606
+
+Selected: features=word+char, C=1 (best validation macro-F1)
+
+=== Final evaluation on the test split (scored once, after selection) ===
+Accuracy : 0.7605
+Bully class -> precision 0.7732 | recall 0.7376 | F1 0.7549
+Macro average -> precision 0.7611 | recall 0.7605 | F1 0.7604
+
+Classification report (test split):
+              precision    recall  f1-score   support
+
+      normal      0.749     0.783     0.766      1889
+       bully      0.773     0.738     0.755      1890
+
+    accuracy                          0.761      3779
+   macro avg      0.761     0.761     0.760      3779
+weighted avg      0.761     0.761     0.760      3779
+
+Confusion matrix (rows = actual label, columns = model label):
+               model normal  model bully
+actual normal          1480          409
+actual bully            496         1394
+
+How often messages in each risk band were labelled bully in the dataset:
+                   Band  Messages  Labelled bully (%)
+         Low (below 35)      1342                17.0
+Medium (35 to below 65)      1189                50.0
+    High (65 and above)      1248                85.6
+
+Consistency check: model label from the risk score (> 50) vs model.predict -> 0 mismatches
+
+Saved model to models/model.joblib

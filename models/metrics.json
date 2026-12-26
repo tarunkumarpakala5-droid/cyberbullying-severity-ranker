@@ -1,0 +1,120 @@
+{
+  "dataset": "cike-dev/cyberbullying_dataset",
+  "created": "2026-12-05",
+  "rows": {
+    "train": 30236,
+    "validation": 3780,
+    "test": 3779
+  },
+  "selected": {
+    "features": "word+char",
+    "C": 1,
+    "val_accuracy": 0.7743,
+    "val_macro_f1": 0.7743
+  },
+  "candidates": [
+    {
+      "features": "word",
+      "C": 1,
+      "val_accuracy": 0.7656,
+      "val_macro_f1": 0.7656
+    },
+    {
+      "features": "word",
+      "C": 3,
+      "val_accuracy": 0.7593,
+      "val_macro_f1": 0.7593
+    },
+    {
+      "features": "word",
+      "C": 10,
+      "val_accuracy": 0.7534,
+      "val_macro_f1": 0.7534
+    },
+    {
+      "features": "word+char",
+      "C": 1,
+      "val_accuracy": 0.7743,
+      "val_macro_f1": 0.7743
+    },
+    {
+      "features": "word+char",
+      "C": 3,
+      "val_accuracy": 0.7688,
+      "val_macro_f1": 0.7688
+    },
+    {
+      "features": "word+char",
+      "C": 10,
+      "val_accuracy": 0.7606,
+      "val_macro_f1": 0.7606
+    }
+  ],
+  "test": {
+    "accuracy": 0.7605,
+    "table": [
+      {
+        "Class": "normal",
+        "Precision": 0.749,
+        "Recall": 0.7835,
+        "F1-score": 0.7658,
+        "Support": 1889
+      },
+      {
+        "Class": "bully",
+        "Precision": 0.7732,
+        "Recall": 0.7376,
+        "F1-score": 0.7549,
+        "Support": 1890
+      },
+      {
+        "Class": "macro avg",
+        "Precision": 0.7611,
+        "Recall": 0.7605,
+        "F1-score": 0.7604,
+        "Support": 3779
+      },
+      {
+        "Class": "weighted avg",
+        "Precision": 0.7611,
+        "Recall": 0.7605,
+        "F1-score": 0.7604,
+        "Support": 3779
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "normal",
+        "bully"
+      ],
+      "matrix": [
+        [
+          1480,
+          409
+        ],
+        [
+          496,
+          1394
+        ]
+      ]
+    },
+    "reliability": [
+      {
+        "Band": "Low (below 35)",
+        "Messages": 1342,
+        "Labelled bully (%)": 17.0
+      },
+      {
+        "Band": "Medium (35 to below 65)",
+        "Messages": 1189,
+        "Labelled bully (%)": 50.0
+      },
+      {
+        "Band": "High (65 and above)",
+        "Messages": 1248,
+        "Labelled bully (%)": 85.6
+      }
+    ],
+    "label_check_mismatches": 0
+  }
+}
