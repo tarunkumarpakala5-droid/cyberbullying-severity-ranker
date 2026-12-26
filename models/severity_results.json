@@ -1,0 +1,124 @@
+{
+  "train_size": 460586,
+  "test_size": 356165,
+  "per_level": {
+    "none": {
+      "precision": 0.9668185646038454,
+      "recall": 0.8094583864601557,
+      "f1-score": 0.8811682151650626,
+      "support": 303519.0
+    },
+    "mild": {
+      "precision": 0.16748473403104774,
+      "recall": 0.42046783625730993,
+      "f1-score": 0.23954974357753953,
+      "support": 23940.0
+    },
+    "moderate": {
+      "precision": 0.5485986679739004,
+      "recall": 0.6424244823627222,
+      "f1-score": 0.5918158940880411,
+      "support": 25259.0
+    },
+    "severe": {
+      "precision": 0.1798334276704132,
+      "recall": 0.6451987235277052,
+      "f1-score": 0.28126976097129125,
+      "support": 3447.0
+    },
+    "accuracy": 0.7698763213679053,
+    "macro avg": {
+      "precision": 0.4656838485698017,
+      "recall": 0.6293873571519732,
+      "f1-score": 0.49845090345048365,
+      "support": 356165.0
+    },
+    "weighted avg": {
+      "precision": 0.8758140974610938,
+      "recall": 0.7698763213679053,
+      "f1-score": 0.8117146010831183,
+      "support": 356165.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      245686,
+      43553,
+      7965,
+      6315
+    ],
+    [
+      6213,
+      10066,
+      5148,
+      2513
+    ],
+    [
+      1898,
+      5819,
+      16227,
+      1315
+    ],
+    [
+      321,
+      663,
+      239,
+      2224
+    ]
+  ],
+  "auc_harmful_vs_none": 0.9020407021314236,
+  "auc_severe_vs_rest": 0.9308195185831558,
+  "share_severe_in_top_ranked": 0.3646649260226284,
+  "fairness": {
+    "all_identity_labelled": {
+      "comments": 80144,
+      "false_alarm_rate": 0.235851298053316,
+      "miss_rate": 0.16019046499323966
+    },
+    "male": {
+      "comments": 8799,
+      "false_alarm_rate": 0.2721120553981744,
+      "miss_rate": 0.1607361963190184
+    },
+    "female": {
+      "comments": 10659,
+      "false_alarm_rate": 0.26099819912528943,
+      "miss_rate": 0.20831889081455807
+    },
+    "homosexual_gay_or_lesbian": {
+      "comments": 2131,
+      "false_alarm_rate": 0.6237424547283702,
+      "miss_rate": 0.09146877748460862
+    },
+    "christian": {
+      "comments": 8093,
+      "false_alarm_rate": 0.17908107260467304,
+      "miss_rate": 0.2494172494172494
+    },
+    "jewish": {
+      "comments": 1485,
+      "false_alarm_rate": 0.43202416918429004,
+      "miss_rate": 0.1483739837398374
+    },
+    "muslim": {
+      "comments": 4159,
+      "false_alarm_rate": 0.5731070496083551,
+      "miss_rate": 0.11337990327780763
+    },
+    "black": {
+      "comments": 2921,
+      "false_alarm_rate": 0.7079646017699115,
+      "miss_rate": 0.065814696485623
+    },
+    "white": {
+      "comments": 4885,
+      "false_alarm_rate": 0.6815666240953597,
+      "miss_rate": 0.06861198738170347
+    },
+    "psychiatric_or_mental_illness": {
+      "comments": 973,
+      "false_alarm_rate": 0.3724247226624406,
+      "miss_rate": 0.17251461988304093
+    }
+  }
+}

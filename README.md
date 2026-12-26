@@ -162,3 +162,23 @@ Dataset: `cike-dev/cyberbullying_dataset`, released under CC BY 4.0 according to
 - Mathew et al. (2021). HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection. AAAI.
 
 The data contains offensive language.
+## Severity levels (Jigsaw Unintended Bias dataset, CC0)
+
+The first matching rule wins. Scores are the share or weighting of human rater judgements.
+
+| Level | Rule |
+|---|---|
+| Severe | threat >= 0.5 or identity_attack >= 0.5 |
+| Moderate | toxicity >= 0.5 |
+| Mild | toxicity >= 0.3 |
+| None | everything else |
+
+Scripts: `severity.py` (label counts), `train_severity.py` (training and group error rates).
+Results: `models/severity_results.json`. The dataset is not included in this repository.
+
+## Limitations of the severity model
+
+- Harmless comments that mention some identity groups are often flagged, for example "I am a gay man."
+- Direct threats can be missed. A small keyword rule sends some of them to human review.
+- The keyword rules were added after seeing failures and are not part of the model's test results.
+- A person must make every decision. Nothing is removed or punished automatically.

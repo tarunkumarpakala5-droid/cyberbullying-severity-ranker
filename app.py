@@ -8,6 +8,7 @@ import joblib
 import streamlit as st
 
 import insights
+import review_page
 import ui
 import views
 
@@ -80,6 +81,8 @@ ctx.pages.update({
     "dashboard": st.Page(dashboard_page, title="Dashboard", icon=":material/dashboard:", default=True),
     "single": st.Page(single_page, title="Single Message Analysis", icon=":material/search:"),
     "bulk": st.Page(bulk_page, title="Bulk Message Ranking", icon=":material/sort:"),
+    "review": st.Page(review_page.render, title="Severity Review", icon=":material/flag:",
+                      url_path="severity_review"),
     "performance": st.Page(performance_page, title="Model Performance", icon=":material/analytics:"),
     "about": st.Page(about_page, title="About Project", icon=":material/info:"),
 })
